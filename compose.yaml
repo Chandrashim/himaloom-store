@@ -1,0 +1,13 @@
+services:
+  store:
+    build: .
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - himaloom_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  himaloom_data:
