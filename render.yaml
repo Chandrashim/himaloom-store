@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: himaloom-store
+    runtime: docker
+    plan: starter
+    domains:
+      - www.himaloom.com
+    healthCheckPath: /api/health
+    disk:
+      name: himaloom-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: HIMALOOM_ENV
+        value: production
+      - key: HIMALOOM_HOST
+        value: 0.0.0.0
+      - key: HIMALOOM_DATA_DIR
+        value: /app/data
+      - key: HIMALOOM_PUBLIC_URL
+        value: https://www.himaloom.com
+      - key: HIMALOOM_SECURE_COOKIES
+        value: "1"
+      - key: HIMALOOM_ADMIN_EMAIL
+        sync: false
+      - key: HIMALOOM_ADMIN_PASSWORD
+        sync: false
